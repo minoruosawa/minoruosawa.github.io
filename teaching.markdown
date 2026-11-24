@@ -46,7 +46,7 @@ lang: ja
       <li><a href="/notes/vip/VI26-04_Equivalent-representations.pdf">均衡問題の種々の等価表現</a></li>
       <li><a href="/notes/vip/VI26-05_Vector-fields.pdf">ベクトル場の構造</a></li>
       <li><a href="/notes/vip/VI26-06_Dynamics_and_bifurcation.pdf">均衡とその安定性・分岐</a></li>
-      <li>話題：ネットワークの均衡フロー</li>
+      <li>話題：ネットワークの均衡フロー　<a href="/notes/vip/VI26-07_Wardrop.pdf">①</a>, ②, ③</li>
       <li>話題：慣習の進化</li>
       <li>話題：空間的な集積と都市の構造</li>
       <li>話題：機械学習とダイナミクス</li>
