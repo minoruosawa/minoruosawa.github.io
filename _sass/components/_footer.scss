@@ -2,12 +2,12 @@
 
 /* === フッター === */
 .site-footer {
-  background-color: $color-surface-strong;
-  font-size: $font-size-small;
-  padding: .8rem 0;
+  background-color: $color-surface;
+  color: $color-footer-text;
+  font-size: .75rem;
+  line-height: 1.5;
+  padding: .55rem 0 .7rem;
   text-align: center;
-  color: $color-text-soft;
-  font-weight: 300; 
 
   .footer-content {
     box-sizing: border-box;
@@ -17,54 +17,32 @@
     padding: 0 $gutter-desktop;
   }
 
-  a { 
-    color: inherit; 
-    text-decoration: none;
-    font-weight: inherit; 
-  }
-
   p {
-    margin: 0.2rem 0;
-    padding: 0;
-    line-height: 1.9; 
-  }
-
-  .footer-nav {
-    list-style: none;
-    display: flex;
-    justify-content: center;
     margin: 0;
     padding: 0;
-    flex-wrap: wrap;
-    row-gap: 0.2rem;
-    font-weight: 300; 
+    line-height: inherit;
+  }
 
-    li {
-        display: inline-block;
-        vertical-align: baseline;
+  a {
+    color: inherit;
+    text-decoration: none;
+    text-decoration-color: $color-border-strong;
+    text-underline-offset: .15em;
 
-        + li::before {
-        content: "\30FB";
-        display: inline-block;
-        vertical-align: middle;
-        }
+    &:hover {
+      color: $color-text-muted;
+      text-decoration: underline;
     }
 
-    a {
-        &:hover {
-        text-decoration: underline;
-        color: $color-link-hover; 
-        }
+    &:focus-visible {
+      outline: 2px solid $color-link-strong;
+      outline-offset: 2px;
     }
   }
 
   @include respond-max($bp-mobile) {
     .footer-content {
       padding: 0 $gutter-mobile;
-    }
-
-    p {
-        line-height: 1.5; 
     }
   }
 }

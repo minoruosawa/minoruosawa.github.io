@@ -94,15 +94,3 @@ global_nav:
     url: "/teaching/"
   - label: "Posts"
     url: "/posts/"
-
-footer_nav: 
-  - label: "Home"
-    url: "/"
-  - label: "Research"
-    url: "/research/"
-  - label: "Teaching"
-    url: "/teaching/"
-  - label: "Posts"
-    url: "/posts/"
-  - label: "Site Policies"
-    url: "/policies/"
