@@ -5,7 +5,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background-color: $color-surface;
+  background-color: var(--color-surface);
   width: 100%;
 }
 
@@ -21,7 +21,7 @@
     padding: 0.65rem $gutter-mobile 1.25rem;
 
     .top-block {
-        padding-top: 0rem; 
+        padding-top: 0;
     }
 
     #profile {
@@ -38,7 +38,6 @@
   }
 
   @include respond-max($bp-tablet) {
-    margin: 0 auto; 
     max-width: $content-max-width;
     font-size: $font-size-medium;
 
@@ -63,11 +62,9 @@
     padding: 1.2rem 0 1.5rem;
 } 
 .course, .notes {
-    border-top: 1px solid $color-border; 
-    padding: 1.5rem 0 1.5rem;
-} 
+    border-top: 1px solid var(--color-border);
+    padding: 1.5rem 0;
 
-.course, .notes {
     ul {
         margin: 0; 
     }
@@ -98,14 +95,14 @@
 
   .en {
     font-size: $font-size-x-large;
-    color: $color-text-muted;
+    color: var(--color-text-muted);
     font-family: "Computer Modern Typewriter", sans-serif;
   }
 
    @include respond-max($bp-tablet) {
         text-align: center;
-        background: $color-surface-soft;
-        box-shadow: inset 0px 0px 2px var(--color-course-card-shadow); 
+        background: var(--color-surface-soft);
+        box-shadow: inset 0px 0px 2px var(--color-course-card-shadow);
         padding: .5rem; 
 
         .jp {
@@ -128,14 +125,14 @@
    }
 
    @media (prefers-color-scheme: dark) {
-       text-shadow: 0px 0px 2px var(--color-text-shadow); 
+       text-shadow: 0px 0px 2px var(--color-text-shadow);
 
        @include respond-max($bp-tablet) {
-            background: $color-surface-emphasis;
-            box-shadow: 0px 0px 2px var(--color-course-card-shadow); 
+            background: var(--color-surface-emphasis);
+            box-shadow: 0px 0px 2px var(--color-course-card-shadow);
 
             .jp, .en {
-                color: $color-text-strong;
+                color: var(--color-text-strong);
             }
        }
    }
@@ -147,8 +144,8 @@
         margin: 0; 
         padding: .7rem; 
         @media (prefers-color-scheme: dark) {
-            border-top: 1px solid $color-border-soft; 
-            background: $color-surface-alt;
+            border-top: 1px solid var(--color-border-soft);
+            background: var(--color-surface-alt);
         }
     }
 }

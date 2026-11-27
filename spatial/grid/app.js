@@ -55,26 +55,23 @@ const playToggle = document.querySelector("#play-toggle");
 const stepButton = document.querySelector("#step-once");
 const resetButton = document.querySelector("#reset");
 
-const metrics = {
-  step: document.querySelector("#time-step"),
-  entropy: document.querySelector("#entropy-value"),
-  peakShare: document.querySelector("#peak-share-value"),
-  peakChoice: document.querySelector("#peak-choice-value"),
-};
-
-const canvases = {
-  amenity: document.querySelector("#amenity-canvas"),
-  population: document.querySelector("#population-canvas"),
-  choice: document.querySelector("#choice-canvas"),
-};
+const stepCounter = document.querySelector("#time-step");
 
 const contexts = {
-  amenity: canvases.amenity.getContext("2d"),
-  population: canvases.population.getContext("2d"),
-  choice: canvases.choice.getContext("2d"),
+  amenity: document.querySelector("#amenity-canvas").getContext("2d"),
+  population: document.querySelector("#population-canvas").getContext("2d"),
+  choice: document.querySelector("#choice-canvas").getContext("2d"),
 };
 
-let animationFrame = null;
+const colorAnchors = [
+  [22, 36, 44],
+  [15, 118, 110],
+  [244, 176, 85],
+  [154, 52, 18],
+];
+
+let timerId = null;
+let frameId = null;
 let running = false;
 
 function getParams() {
@@ -129,18 +126,11 @@ function lerp(a, b, t) {
 
 function colorRamp(t) {
   const clamped = Math.max(0, Math.min(1, t));
-  const anchors = [
-    [22, 36, 44],
-    [15, 118, 110],
-    [244, 176, 85],
-    [154, 52, 18],
-  ];
-
-  const scaled = clamped * (anchors.length - 1);
-  const index = Math.min(anchors.length - 2, Math.floor(scaled));
+  const scaled = clamped * (colorAnchors.length - 1);
+  const index = Math.min(colorAnchors.length - 2, Math.floor(scaled));
   const localT = scaled - index;
-  const start = anchors[index];
-  const end = anchors[index + 1];
+  const start = colorAnchors[index];
+  const end = colorAnchors[index + 1];
 
   return [
     Math.round(lerp(start[0], end[0], localT)),
@@ -184,29 +174,10 @@ function paintGrid(ctx, values, gridSize) {
   ctx.drawImage(bitmap, 0, 0, ctx.canvas.width, ctx.canvas.height);
 }
 
-function updateMetrics(snapshot) {
-  let peakShare = 0;
-  let peakChoice = 0;
-  for (let i = 0; i < snapshot.population.length; i += 1) {
-    if (snapshot.population[i] > peakShare) {
-      peakShare = snapshot.population[i];
-    }
-    if (snapshot.choiceProbabilities[i] > peakChoice) {
-      peakChoice = snapshot.choiceProbabilities[i];
-    }
-  }
-
-  metrics.step.textContent = String(snapshot.time) + '/' + String(MAX_AUTO_STEPS);
-  metrics.entropy.textContent = snapshot.entropy.toFixed(3);
-  metrics.peakShare.textContent = peakShare.toFixed(4);
-  metrics.peakChoice.textContent = peakChoice.toFixed(4);
-}
-
 function renderSnapshot(snapshot) {
-  paintGrid(contexts.amenity, snapshot.amenity, snapshot.gridSize);
   paintGrid(contexts.population, snapshot.population, snapshot.gridSize);
   paintGrid(contexts.choice, snapshot.choiceProbabilities, snapshot.gridSize);
-  updateMetrics(snapshot);
+  stepCounter.textContent = `${snapshot.time}/${MAX_AUTO_STEPS}`;
 }
 
 function renderProjectedState() {
@@ -223,8 +194,12 @@ function tick() {
   }
 
   if (running) {
-    animationFrame = window.setTimeout(() => {
-      window.requestAnimationFrame(tick);
+    timerId = window.setTimeout(() => {
+      timerId = null;
+      frameId = window.requestAnimationFrame(() => {
+        frameId = null;
+        tick();
+      });
     }, 80);
   }
 }
@@ -233,10 +208,11 @@ function setRunning(nextState) {
   running = nextState;
   playToggle.textContent = running ? "Pause" : "Start";
 
-  if (!running && animationFrame !== null) {
-    window.clearTimeout(animationFrame);
-    animationFrame = null;
-    return;
+  if (!running) {
+    if (timerId !== null) window.clearTimeout(timerId);
+    if (frameId !== null) window.cancelAnimationFrame(frameId);
+    timerId = null;
+    frameId = null;
   }
 
   if (running) {
@@ -245,6 +221,7 @@ function setRunning(nextState) {
 }
 
 buildSliders();
+paintGrid(contexts.amenity, simulation.amenity, simulation.gridSize);
 renderProjectedState();
 
 playToggle.addEventListener("click", () => {

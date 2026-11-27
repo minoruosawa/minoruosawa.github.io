@@ -1,23 +1,13 @@
 @charset "UTF-8";
 
 /* === ユーティリティ === */
-.duration {
-  font-weight:bold;
-  color: var(--color-emphasis-muted); 
-}
-
-.position {
-  font-weight: bold; 
-  color: var(--color-emphasis-muted); 
-}
-
 .separator {
-    color: $color-separator; 
+    color: var(--color-separator);
 }
 
 .note,
 .note a {
-  color: $color-text-soft;
+  color: var(--color-text-soft);
 }
 
 .lozenge-row::before {

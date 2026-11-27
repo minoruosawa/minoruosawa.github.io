@@ -61,7 +61,7 @@
 
   @include respond-max($bp-mobile) {
     position: relative;
-    background: $color-surface;
+    background: var(--color-surface);
     border-top: none;
     border-bottom: none;
     margin: 0 0 $section-gap;
@@ -110,7 +110,7 @@
 
           &.active {
             text-underline-offset: 5px;
-            text-decoration-color: $color-text-x-soft; 
+            text-decoration-color: var(--color-text-x-soft);
           }
         }
 

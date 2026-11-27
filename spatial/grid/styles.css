@@ -173,25 +173,6 @@ button.secondary {
   color: var(--ink);
 }
 
-.metrics {
-  /* display: grid; */
-  display: none;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.metric {
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--line);
-}
-
-.metric strong {
-  font-variant-numeric: tabular-nums;
-}
-
 .formula-card {
   padding-top: 4px;
 }

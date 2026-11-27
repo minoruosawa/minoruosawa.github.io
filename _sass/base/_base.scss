@@ -18,7 +18,7 @@ body {
   font-family: "Inter", sans-serif;
   font-weight: 400; 
   font-size: $font-size-large;
-  color: $color-text;
+  color: var(--color-text);
 }
 
 main {
@@ -32,7 +32,7 @@ h1, h2, h3 {
   margin: 0.5rem 0;
     
   @media (prefers-color-scheme: dark) {
-        text-shadow: 0px 0px 2px var(--color-text-shadow); 
+        text-shadow: 0px 0px 2px var(--color-text-shadow);
   }
 }
 
@@ -60,25 +60,20 @@ h3 {
     
     a {
       text-underline-offset: 2px;
-      text-decoration-color: $color-border-strong;
+      text-decoration-color: var(--color-border-strong);
+      text-decoration: none;
 
       &:hover {
-        text-decoration-color: $color-link-strong;
+        text-decoration-color: var(--color-link-strong);
+        text-decoration: underline;
       }
-        text-decoration: none;
-        
-        &:hover {
-            text-decoration-color: $color-link-strong;
-            text-underline-offset: 2px; 
-            text-decoration: underline;
-        }
     }
   }
 }
 
 summary {
     padding-left: 1.2rem; 
-    color: $color-text-soft; 
+    color: var(--color-text-soft);
 }
 
 ul, ol {
@@ -100,18 +95,18 @@ ol li a {
 
 hr {
   border: none;
-  border-top: 1px solid $color-border;
+  border-top: 1px solid var(--color-border);
   height: 0;
   margin: 1.5em 0;
 }
 
 a {
-  color: $color-link-strong;
+  color: var(--color-link-strong);
   text-decoration: none;
 
   &:hover {
     text-decoration: underline;
-    text-decoration-color: $color-link-strong;
+    text-decoration-color: var(--color-link-strong);
   }
 }
 

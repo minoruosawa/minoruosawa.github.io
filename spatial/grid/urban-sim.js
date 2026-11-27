@@ -61,21 +61,6 @@ function softmax(values, scale) {
   return result;
 }
 
-function copyArray(values) {
-  return new Float64Array(values);
-}
-
-function entropy(shares) {
-  let value = 0;
-  for (let i = 0; i < shares.length; i += 1) {
-    const share = shares[i];
-    if (share > EPSILON) {
-      value -= share * Math.log(share);
-    }
-  }
-  return value;
-}
-
 export class UrbanSimulation {
   constructor(options = {}) {
     this.gridSize = options.gridSize ?? 50;
@@ -84,7 +69,6 @@ export class UrbanSimulation {
     this.distanceMatrix = this.buildDistanceMatrix();
     this.amenity = this.buildAmenitySurface(options.seed ?? 7);
     this.defaultPopulation = this.buildInitialPopulation();
-    this.utilityTerms = this.buildUtilityTerms();
     this.reset();
   }
 
@@ -170,77 +154,29 @@ export class UrbanSimulation {
     return normalize(baseline);
   }
 
-  buildUtilityTerms() {
-    return [
-      {
-        key: "amenity",
-        compute: ({ amenity }) => amenity,
-      },
-      {
-        key: "accessibility",
-        compute: ({ population, distanceMatrix, cellCount, params }) => {
-          const values = new Float64Array(cellCount);
-          for (let i = 0; i < cellCount; i += 1) {
-            const rowOffset = i * cellCount;
-            let total = 0;
-            for (let j = 0; j < cellCount; j += 1) {
-              total += population[j] * Math.exp(-params.travelCost * distanceMatrix[rowOffset + j]);
-            }
-            values[i] = total;
-          }
-          return values;
-        },
-      },
-      {
-        key: "crowding",
-        compute: ({ population, distanceMatrix, cellCount }) => {
-          const values = new Float64Array(cellCount);
-          for (let i = 0; i < cellCount; i += 1) {
-            const rowOffset = i * cellCount;
-            let total = 0;
-            for (let j = 0; j < cellCount; j += 1) {
-              total += population[j] / (1 + distanceMatrix[rowOffset + j]);
-            }
-            values[i] = total;
-          }
-          return values;
-        },
-      },
-    ];
-  }
-
   reset() {
     this.population = new Float64Array(this.defaultPopulation);
     this.choiceProbabilities = new Float64Array(this.defaultPopulation);
-    this.utility = new Float64Array(this.cellCount);
-    this.termValues = {};
     this.time = 0;
   }
 
   evaluateUtility(params) {
-    const state = {
-      amenity: this.amenity,
-      population: this.population,
-      distanceMatrix: this.distanceMatrix,
-      cellCount: this.cellCount,
-      params,
-    };
-
-    const termValues = {};
-    for (const term of this.utilityTerms) {
-      termValues[term.key] = term.compute(state);
-    }
-
     const utility = new Float64Array(this.cellCount);
     for (let i = 0; i < this.cellCount; i += 1) {
+      const rowOffset = i * this.cellCount;
+      let accessibility = 0;
+      let crowding = 0;
+      for (let j = 0; j < this.cellCount; j += 1) {
+        const distance = this.distanceMatrix[rowOffset + j];
+        accessibility += this.population[j] * Math.exp(-params.travelCost * distance);
+        crowding += this.population[j] / (1 + distance);
+      }
       utility[i] =
-        params.amenityWeight * termValues.amenity[i] +
-        params.agglomerationWeight * termValues.accessibility[i] -
-        params.crowdingWeight * termValues.crowding[i];
+        params.amenityWeight * this.amenity[i] +
+        params.agglomerationWeight * accessibility -
+        params.crowdingWeight * crowding;
     }
 
-    this.utility = utility;
-    this.termValues = termValues;
     return utility;
   }
 
@@ -272,13 +208,8 @@ export class UrbanSimulation {
     return {
       gridSize: this.gridSize,
       time: this.time,
-      amenity: copyArray(this.amenity),
-      population: copyArray(this.population),
-      choiceProbabilities: copyArray(this.choiceProbabilities),
-      utility: copyArray(this.utility),
-      entropy: entropy(this.population),
-      coords: this.coords,
-      termValues: this.termValues,
+      population: new Float64Array(this.population),
+      choiceProbabilities: new Float64Array(this.choiceProbabilities),
     };
   }
 }

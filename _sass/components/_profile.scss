@@ -69,15 +69,15 @@
 }
 
 #profile-title {
-    color: $color-text-strong; 
+    color: var(--color-text-strong);
 }
 
 #profile-affiliation {
-    color: $color-text-muted; 
+    color: var(--color-text-muted);
     a { 
         color: inherit; 
         &:hover {
-            color: $color-link-strong; 
+            color: var(--color-link-strong);
         }
     }
 }
@@ -94,10 +94,10 @@
 }
 
 #cv-link {
-    color: var(--color-text-strong); 
+    color: var(--color-text-strong);
 
     &:hover {
-        color: var(--color-link-hover); 
+        color: var(--color-link-hover);
     }
 }
 
@@ -142,7 +142,7 @@
     margin-left: .2rem; 
     width: 4rem;
     font-size: $font-size-small;
-    color: var(--color-text-muted); 
+    color: var(--color-text-muted);
     text-align:center;
     background: inherit;
     border-radius: 10rem;
@@ -158,13 +158,7 @@
 
 .info > .em::before,
 .info > .cv::before,
-.info > .loc::before,
-.info > .twt::before,
-.info > .lnks::before ,
-.info > .doc::before,
-.info > .cal::before,
-.info > .social::before,
-.info > .interests::before {
+.info > .cal::before {
   content: "";
   position: absolute;
   left: 0;
@@ -193,20 +187,8 @@
   background-image: url("/assets/img/svg/envelope-regular.svg");
 }
 
-.lnks::before {
-  background-image: url("/assets/img/svg/link-solid.svg");
-}
-
 .cal::before {
   background-image: url("/assets/img/svg/calendar-days-solid.svg");
-}
-
-.interests::before {
-  background-image: url("/assets/img/svg/people-group.svg");
-}
-
-.social::before  {
-  background-image: url("/assets/img/svg/thumbs-up-regular.svg");
 }
 
 .name_ja {
@@ -222,9 +204,9 @@
     font-size: 95%; 
 
     a {
-        color: $color-text-strong; 
+        color: var(--color-text-strong);
         &:hover {
-            color: $color-link-strong; 
+            color: var(--color-link-strong);
         }
     }
 

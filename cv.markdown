@@ -20,21 +20,6 @@ published: false
 <li><img src="/assets/img/em-488.png" width="487" height="36" id="em-img"> <button id="cpem" class="em-button" type="button">Copy</button><noscript>This site requires JavaScript.</noscript></li>
 </ul>
 
-<script>
-const EME = "b3Nhd2EubWlub3J1LjR6QGt5b3RvLXUuYWMuanA=";
-document.getElementById("cpem").addEventListener("click", async (e) => {
-    const ADDR = atob(EME);
-    try {
-    await navigator.clipboard.writeText(ADDR);
-    e.target.textContent = "Copied";
-    setTimeout(() => { e.target.textContent = "Copy"; }, 2000);
-    } catch {
-    e.target.textContent = "Failed";
-    setTimeout(() => { e.target.textContent = "Copy"; }, 2000);
-    }
-});
-</script>
-
 <h2 id="positions-title">Positions</h2>
 
 <table class="cv-table" aria-labelledby="positions-title">

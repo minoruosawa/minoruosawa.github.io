@@ -4,7 +4,7 @@
       <div class="site-title">
         <a href="/">Minoru&thinsp;Osawa</a>
       </div>
-      <div class="site-nav-collapse" id="site-nav-menu">
+      <div class="site-nav-collapse">
         <ul>
           {% for item in site.global_nav %}
               <li><a href="{{ item.url }}"{% if page.url == item.url %} class="active" aria-current="page"{% endif %}>{{ item.label }}</a></li>
